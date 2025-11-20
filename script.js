@@ -21,6 +21,13 @@ const PHOTO_URLS = [
     'photos/photo_3.png',
 ];
 
+// Creator messages for each photo
+const CREATOR_MESSAGES = {
+    'photos/photo_1.png': 'Created by Antigravity - Photo 1',
+    'photos/photo_2.png': 'Created by Lumina Studios - Photo 2',
+    'photos/photo_3.png': 'Created by Pixel Dreams - Photo 3'
+};
+
 const SPHERE_RADIUS = 8;
 const PHOTO_SIZE = 2;
 
@@ -88,10 +95,11 @@ PHOTO_URLS.forEach((url, i) => {
         // Look at center (or away from center)
         mesh.lookAt(0, 0, 0);
         
-        // Store original position for hover effect
+        // Store original position and creator message for hover effect
         mesh.userData = { 
             originalScale: mesh.scale.clone(),
-            isHovered: false
+            isHovered: false,
+            creatorMessage: CREATOR_MESSAGES[url] || 'Created by Unknown'
         };
         
         photoGroup.add(mesh);
@@ -147,7 +155,8 @@ function animate() {
             hoveredMesh = object;
             hoveredMesh.scale.set(1.2, 1.2, 1.2); // Scale up on hover
             
-            // Show message
+            // Update and show message
+            creatorMessage.textContent = hoveredMesh.userData.creatorMessage;
             creatorMessage.classList.add('visible');
             document.body.style.cursor = 'pointer';
         }
